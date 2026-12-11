@@ -44,16 +44,17 @@
   const name = (p.get("n") || "").slice(0, 40);
   const upi = (p.get("u") || "").slice(0, 80);
   const forWhat = (p.get("f") || "").slice(0, 80);
-  const rupees = "₹" + amount.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+  const paise = Math.round(amount * 100) % 100 !== 0;
+  const rupees = "₹" + amount.toLocaleString("en-IN", { minimumFractionDigits: paise ? 2 : 0, maximumFractionDigits: 2 });
   if (amount > 0) document.getElementById("amount").textContent = rupees;
   document.getElementById("who").textContent = name ? name + " asked you to pay" : "You've been asked to pay";
   document.getElementById("note").textContent = forWhat ? "for " + forWhat : "";
   if (/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test(upi)) {
-    const q = new URLSearchParams({ pa: upi, am: amount > 0 ? amount.toFixed(2) : "", cu: "INR" });
-    if (name) q.set("pn", name);
-    if (forWhat) q.set("tn", forWhat);
+    // UPI apps want %20 for spaces, not "+".
+    const q = [["pa", upi], ["am", amount > 0 ? amount.toFixed(2) : ""], ["cu", "INR"], ["pn", name], ["tn", forWhat]]
+      .filter(([, v]) => v).map(([k, v]) => k + "=" + encodeURIComponent(v)).join("&");
     const pay = document.getElementById("pay");
-    pay.href = "upi://pay?" + q.toString();
+    pay.href = "upi://pay?" + q;
     pay.hidden = false;
     const copy = document.getElementById("copy");
     copy.hidden = false;
