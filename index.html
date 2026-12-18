@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kharcha – Support</title>
+<style>
+  body { font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; color: #1d1d1f; background: #fff; }
+  h1 { font-size: 32px; margin-bottom: 4px; }
+  h2 { font-size: 21px; margin-top: 32px; }
+  .muted { color: #6e6e73; }
+  a { color: #e5560f; }
+  form { display: grid; gap: 14px; margin: 16px 0 8px; }
+  label { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
+  input, select, textarea { font: inherit; font-weight: 400; padding: 10px 12px; border: 1px solid #d2d2d7; border-radius: 10px; background: inherit; color: inherit; }
+  textarea { resize: vertical; }
+  button { font: inherit; font-weight: 600; padding: 12px; border: 0; border-radius: 12px; background: #e5560f; color: #fff; cursor: pointer; }
+  button:disabled { opacity: .6; }
+  .hp { position: absolute; left: -9999px; }
+  .opt { font-weight: 400; }
+  .small { font-size: 14px; }
+  @media (prefers-color-scheme: dark) { body { background: #000; color: #f5f5f7; } .muted { color: #a1a1a6; } input, select, textarea { border-color: #424245; } }
+</style>
+</head>
+<body>
+<h1>Kharcha</h1>
+<p class="muted">Say it, it's saved. A voice-first expense tracker for India.</p>
+
+<h2>Contact</h2>
+<p>Found a bug, have an idea or a question? Send it here. Please include your iPhone model and iOS version, and what you said or typed if an expense came out wrong.</p>
+<form id="contact" novalidate>
+  <label>What is it about?
+    <select name="topic">
+      <option>Bug</option><option>Idea</option><option>Question</option><option>Privacy</option><option>Other</option>
+    </select>
+  </label>
+  <label>Message
+    <textarea name="message" rows="6" maxlength="4000" required placeholder="Tell us what happened or what you'd like"></textarea>
+  </label>
+  <label><span>iPhone model and iOS version <span class="muted opt">(optional)</span></span>
+    <input name="device" maxlength="100" placeholder="iPhone 15, iOS 27.2">
+  </label>
+  <label><span>Your name <span class="muted opt">(optional)</span></span>
+    <input name="name" maxlength="100" autocomplete="name">
+  </label>
+  <label><span>Your email <span class="muted opt">(optional, only if you'd like a reply)</span></span>
+    <input name="email" type="email" maxlength="200" autocomplete="email">
+  </label>
+  <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+  <button type="submit">Send</button>
+  <p id="status" role="status" class="muted"></p>
+</form>
+<p class="muted small">What you send is stored only so we can read it and reply, and deleted once it's handled. See the <a href="privacy.html">Privacy Policy</a>.</p>
+<script>
+document.getElementById('contact').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target, status = document.getElementById('status'), btn = f.querySelector('button');
+  const data = Object.fromEntries(new FormData(f));
+  if ((data.message || '').trim().length < 5) { status.textContent = 'Please write a little more.'; return; }
+  btn.disabled = true; status.textContent = 'Sending…';
+  try {
+    const r = await fetch('https://kharcha-support.ark-in.workers.dev/contact', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+    });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.ok) { f.reset(); status.textContent = 'Thanks! Your message was sent.'; }
+    else { status.textContent = j.error || 'Something went wrong. Please try again.'; }
+  } catch { status.textContent = 'Could not send. Check your connection and try again.'; }
+  btn.disabled = false;
+});
+</script>
+
+<h2>Common questions</h2>
+<p><strong>How do I add an expense?</strong><br>Tap the mic and say it the way you'd say it to a friend: “347 ka dosa”, “2k petrol aur 120 auto”, “1200 split with Apurva”. You can also type the same thing in the box.</p>
+<p><strong>It picked the wrong category.</strong><br>Tap the expense and change it. Kharcha remembers your choice for that item next time.</p>
+<p><strong>Where is my data?</strong><br>On your iPhone and in your own iCloud, when you're signed in. It syncs to your other iPhones and comes back if you reinstall. Kharcha has no account and no server, so nobody else can see it. Check Settings › iCloud in Kharcha to see whether it's synced.</p>
+<p><strong>Does Kharcha read my SMS or bank messages?</strong><br>No, never.</p>
+<p><strong>Can I use it without the mic?</strong><br>Yes. Type in the box, tap + for a form, or scan a bill with the camera.</p>
+
+<p><a href="privacy.html">Privacy Policy</a></p>
+</body>
+</html>
