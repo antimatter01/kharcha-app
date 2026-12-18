@@ -3,32 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#040a1c">
 <title>Kharcha – Support</title>
 <style>
-  body { font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; color: #1d1d1f; background: #fff; }
-  h1 { font-size: 32px; margin-bottom: 4px; }
-  h2 { font-size: 21px; margin-top: 32px; }
-  .muted { color: #6e6e73; }
-  a { color: #e5560f; }
-  form { display: grid; gap: 14px; margin: 16px 0 8px; }
-  label { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
-  input, select, textarea { font: inherit; font-weight: 400; padding: 10px 12px; border: 1px solid #d2d2d7; border-radius: 10px; background: inherit; color: inherit; }
+  :root { --accent: #e5560f; --fg: #eef3ff; --muted: #9db0d4; --dim: #7186ad; --line: rgba(255,255,255,.10);
+    --edge: rgba(255,255,255,.16); --field: rgba(6,14,40,.45); color-scheme: dark; }
+  * { box-sizing: border-box; } [hidden] { display: none !important; }
+  html { min-height: 100%; }
+  body { margin: 0; min-height: 100vh; color: var(--fg); font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased; background-color: #040a1c;
+    background-image: radial-gradient(1100px 650px at 108% -12%, rgba(56,120,255,.40), transparent 60%),
+      radial-gradient(900px 700px at -12% 112%, rgba(40,95,230,.34), transparent 60%),
+      radial-gradient(800px 520px at 50% 45%, rgba(25,50,130,.30), transparent 70%),
+      linear-gradient(165deg, #030817 0%, #08163a 48%, #040b20 100%);
+    background-attachment: fixed; }
+  body::before, body::after { content: ""; position: fixed; pointer-events: none; border-radius: 50%; z-index: -1; }
+  body::before { width: 1500px; height: 1500px; right: -980px; top: -760px; border: 1.5px solid rgba(147,197,253,.38);
+    box-shadow: 0 0 70px rgba(96,165,250,.35), inset 0 0 140px rgba(59,130,246,.28); }
+  body::after { width: 1300px; height: 1300px; left: -930px; bottom: -880px; border: 1.5px solid rgba(147,197,253,.30);
+    box-shadow: 0 0 70px rgba(96,165,250,.30), inset 0 0 140px rgba(59,130,246,.22); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 72px; }
+  .wrap.wide { max-width: 1340px; }
+  h1 { font-size: 40px; line-height: 1.1; letter-spacing: -.02em; margin: 18px 0 6px; font-weight: 750; }
+  h2 { font-size: 20px; margin: 0 0 10px; letter-spacing: -.01em; }
+  p { margin: 0 0 12px; }
+  a { color: color-mix(in srgb, var(--accent) 55%, #dbeafe); }
+  .muted { color: var(--muted); } .small { font-size: 14px; } .sub { color: var(--muted); font-size: 17px; margin: 0 0 22px; }
+  .glass { position: relative; border-radius: 26px; border: 1px solid var(--edge);
+    background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.035));
+    -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.24), inset 0 -1px 0 rgba(255,255,255,.04), 0 24px 60px rgba(0,0,10,.40); }
+  .panel { padding: 22px 24px; margin: 0 0 18px; }
+  .card { border-radius: 18px; padding: 14px 16px; margin: 12px 0; background: rgba(255,255,255,.05); border: 1px solid var(--line); }
+  form.stack { display: grid; gap: 16px; margin: 4px 0 4px; }
+  label { display: grid; gap: 7px; font-weight: 600; font-size: 15px; }
+  .opt { font-weight: 400; color: var(--muted); }
+  input, select, textarea { font: inherit; font-weight: 400; color: var(--fg); width: 100%; padding: 11px 14px; border-radius: 14px;
+    border: 1px solid var(--edge); background: var(--field); box-shadow: inset 0 1px 2px rgba(0,0,0,.25); outline: none; transition: border-color .15s, box-shadow .15s; }
+  input::placeholder, textarea::placeholder { color: var(--dim); }
+  input:focus, select:focus, textarea:focus { border-color: color-mix(in srgb, var(--accent) 70%, white); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 28%, transparent); }
+  select { -webkit-appearance: none; appearance: none; padding-right: 40px; cursor: pointer;
+    background: var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23dbe6ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center; }
+  select option { background: #0b1736; color: var(--fg); }
+  input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); box-shadow: none; padding: 0; }
   textarea { resize: vertical; }
-  button { font: inherit; font-weight: 600; padding: 12px; border: 0; border-radius: 12px; background: #e5560f; color: #fff; cursor: pointer; }
-  button:disabled { opacity: .6; }
+  button, .button, .btn { font: inherit; font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 20px; border-radius: 999px; cursor: pointer; text-decoration: none; color: var(--fg); white-space: nowrap;
+    border: 1px solid var(--edge); background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 6px 18px rgba(0,0,10,.25); transition: background .15s, transform .05s; }
+  button:hover, .button:hover, .btn:hover { background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.07)); }
+  button:active, .btn:active { transform: translateY(1px); }
+  button.primary, .button.primary, form.stack > button[type=submit]:not(.secondary) { color: #fff; border-color: color-mix(in srgb, var(--accent) 60%, white);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 88%, white), var(--accent));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 8px 24px color-mix(in srgb, var(--accent) 40%, transparent); }
+  button:disabled { opacity: .55; cursor: default; }
+  .btn.icon { padding: 11px; width: 46px; height: 46px; }
+  .btn svg, button svg { width: 18px; height: 18px; flex: none; }
   .hp { position: absolute; left: -9999px; }
-  .opt { font-weight: 400; }
-  .small { font-size: 14px; }
-  @media (prefers-color-scheme: dark) { body { background: #000; color: #f5f5f7; } .muted { color: #a1a1a6; } input, select, textarea { border-color: #424245; } }
+  .badge { display: inline-block; font-size: 13px; font-weight: 650; padding: 3px 11px; border-radius: 99px; border: 1px solid; line-height: 1.4; }
+  .badge.open { color: #fcd34d; background: rgba(245,158,11,.16); border-color: rgba(245,158,11,.40); }
+  .badge.replied { color: #6ee7a8; background: rgba(34,197,94,.16); border-color: rgba(34,197,94,.40); }
+  .badge.closed { color: #b6c2da; background: rgba(148,163,184,.14); border-color: rgba(148,163,184,.32); }
+  .msg { border-radius: 20px; padding: 14px 16px; margin: 12px 0; white-space: pre-wrap; word-wrap: break-word; border: 1px solid var(--line);
+    background: rgba(255,255,255,.055); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  .msg.support { background: color-mix(in srgb, var(--accent) 16%, rgba(255,255,255,.04)); border-color: color-mix(in srgb, var(--accent) 40%, transparent); margin-left: 32px; }
+  .msg.user { margin-right: 32px; }
+  .meta { font-size: 13px; color: var(--muted); margin-bottom: 4px; white-space: normal; font-weight: 600; }
+  .copy { display: flex; gap: 8px; } .copy input { flex: 1; }
+  code, kbd { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .topbar { display: flex; align-items: center; gap: 8px; }
+  .topbar .grow { flex: 1; }
+  .tab { padding: 9px 18px; border-radius: 999px; color: var(--muted); text-decoration: none; font-weight: 600; font-size: 17px; border: 1px solid transparent; }
+  .tab:hover { color: var(--fg); }
+  .tab.on { color: #fff; border-color: rgba(147,197,253,.35); background: linear-gradient(180deg, rgba(96,165,250,.38), rgba(37,99,235,.28));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 6px 18px rgba(37,99,235,.30); }
+  .foot { margin-top: 28px; font-size: 14px; color: var(--dim); text-align: center; }
+  .foot a { color: var(--muted); }
+  @media (max-width: 640px) { h1 { font-size: 32px; } .panel { padding: 18px; } .msg.support { margin-left: 12px; } .msg.user { margin-right: 12px; } }
+  @media (prefers-reduced-transparency: reduce) { .glass, .msg { -webkit-backdrop-filter: none; backdrop-filter: none; background: #0d1a3d; } }
+  .faq p { margin: 0 0 16px; } .faq p:last-child { margin-bottom: 0; } .faq strong { font-weight: 650; }
+  ul { padding-left: 22px; margin: 0 0 12px; } li { margin: 8px 0; }
+  .panel h2 { margin-bottom: 12px; } .panel > p:last-child { margin-bottom: 0; }
 </style>
 </head>
 <body>
+<div class="wrap">
 <h1>Kharcha</h1>
-<p class="muted">Say it, it's saved. A voice-first expense tracker for India.</p>
+<p class="sub">Say it, it's saved. A voice-first expense tracker for India.</p>
 
+<section class="glass panel">
 <h2>Contact</h2>
 <p>Found a bug, have an idea or a question? Send it here. Please include your iPhone model and iOS version, and what you said or typed if an expense came out wrong.</p>
-<form id="contact" novalidate>
+<form id="contact" class="stack" novalidate>
   <label>What is it about?
     <select name="topic">
       <option>Bug</option><option>Idea</option><option>Question</option><option>Privacy</option><option>Other</option>
@@ -50,7 +116,8 @@
   <button type="submit">Send</button>
   <p id="status" role="status" class="muted"></p>
 </form>
-<p class="muted small">What you send is stored only so we can read it and reply, and deleted once it's handled. See the <a href="privacy.html">Privacy Policy</a>.</p>
+<p class="muted small" style="margin-top:14px">What you send is stored only so we can read it and reply, and deleted once it's handled. See the <a href="privacy.html">Privacy Policy</a>.</p>
+</section>
 <script>
 document.getElementById('contact').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -70,13 +137,16 @@ document.getElementById('contact').addEventListener('submit', async (e) => {
 });
 </script>
 
+<section class="glass panel faq">
 <h2>Common questions</h2>
 <p><strong>How do I add an expense?</strong><br>Tap the mic and say it the way you'd say it to a friend: “347 ka dosa”, “2k petrol aur 120 auto”, “1200 split with Apurva”. You can also type the same thing in the box.</p>
 <p><strong>It picked the wrong category.</strong><br>Tap the expense and change it. Kharcha remembers your choice for that item next time.</p>
 <p><strong>Where is my data?</strong><br>On your iPhone and in your own iCloud, when you're signed in. It syncs to your other iPhones and comes back if you reinstall. Kharcha has no account and no server, so nobody else can see it. Check Settings › iCloud in Kharcha to see whether it's synced.</p>
 <p><strong>Does Kharcha read my SMS or bank messages?</strong><br>No, never.</p>
 <p><strong>Can I use it without the mic?</strong><br>Yes. Type in the box, tap + for a form, or scan a bill with the camera.</p>
+</section>
 
-<p><a href="privacy.html">Privacy Policy</a></p>
+<p class="foot"><a href="privacy.html">Privacy Policy</a></p>
+</div>
 </body>
 </html>
